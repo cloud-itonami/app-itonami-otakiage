@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-otakiage-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOtakiage",
+  "ontologySha256": "e160dc5a66a6581c14106a7ac6c7d7e6b8be7e985f822935918aefd5e4f45a59",
+  "ontologyMetadataSha256": "b9de5da429862f4464875ac689f4fd0edcbe18c9a91a3a84e65e535b4120cdb3",
+  "sdkTreeSha256": "81e77bffe2f8aed762fc972d0fde02350aae4a52845f18f776751c9599bc7060",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8c6ee9b7e7d892be3a2551ebf2d72504b0bdf7f2bf2216be593920af4334060a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7644088ba3ab9656de7205f79e9508b10028e8bcc7d17c8b127e510856fce1f3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d86b0da7143fd6e63d9c31ec155f44f5d19ce1ff275c981130ab2b10bd32bf82"
+    },
+    {
+      "path": "sdk/ontology/actions/issueItemCertificate.ts",
+      "sha256": "8b5cc6ec22ca788bddb43e78cf787a5b877cd9c85b29fdeb39b27070c3c50492"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAgentConsultation.ts",
+      "sha256": "ac41a3fdbd6f006e1e3497e994af17cbfe67dfc9bf15e66e9887d0e48de9ba16"
+    },
+    {
+      "path": "sdk/ontology/actions/requestItemReuse.ts",
+      "sha256": "38b0c3d28023038eba76cab75643328947c2d17915de4bb7a19e77a61bc9680a"
+    },
+    {
+      "path": "sdk/ontology/actions/requestItemRitual.ts",
+      "sha256": "91f4ad8cfb53a3f03d6920113c56c15a99020832bbe022af9c5b0e1730c48337"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleMatsuriEvent.ts",
+      "sha256": "22ad6f9ddaae109fdf3682642c0d87c32537677fe98f019f22439e97315ae1e1"
+    },
+    {
+      "path": "sdk/ontology/actions/submitOfferingItem.ts",
+      "sha256": "56c28f111191657c333e77467051087c4996c995f5587c4601b607a08ce7d1e0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a30ab42234d1aca7e110f437a50ae532a7a72302257d0aff5711c8d4ba670d74"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4dc03e29709e8c1d267c44049e4d14986827db915b5e9a56dbc3217c20993dbc"
+    },
+    {
+      "path": "sdk/ontology/objects/AgentChatRecord.ts",
+      "sha256": "5cd6854c077aca8cfa5175e2cad7270fc075861e2e0cab747ba4b18bc41764db"
+    },
+    {
+      "path": "sdk/ontology/objects/Certificate.ts",
+      "sha256": "c38cd5a533c3c549a52b04c5bf9306ae60e8d66773137745780cf02996751a88"
+    },
+    {
+      "path": "sdk/ontology/objects/MatsuriSchedule.ts",
+      "sha256": "b6df3085519ff1c7c14ea31dbbbd64b9f88a847f4a58c0a3a487fd954ed5dbd0"
+    },
+    {
+      "path": "sdk/ontology/objects/OfferingItem.ts",
+      "sha256": "3da04a281b8585261f6adb9db20f12cde4e5e51f35566181be33b648f7df656f"
+    },
+    {
+      "path": "sdk/ontology/objects/ReuseRequest.ts",
+      "sha256": "1d5b4900c962b9f92a148580ef201b0af0b760ba628617e243860750d1c41388"
+    },
+    {
+      "path": "sdk/ontology/objects/RitualRequest.ts",
+      "sha256": "a508e58633270d14aeaef8d3bc61e7bbec47f7c6e9741137d906fc1e04e67c24"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
