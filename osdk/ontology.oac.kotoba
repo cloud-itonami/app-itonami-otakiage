@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.otakiageritualregistry.ontology
+(ontology cloud.itonami.itonamiotakiage.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-otakiage")
-  (:iri-base "https://itonami.cloud/ns/otakiage-ritual-registry#")
+  (:iri-base "https://itonami.cloud/ns/itonami-otakiage#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :otakiage-ritual-registry/OfferingItem
+  (class :itonami-otakiage/OfferingItem
     (:extends [:kotoba/Resource])
-    (:implements [:otakiage-ritual-registry/DomainGovernedArtifact])
-    (:primary-key :otakiage-ritual-registry/entityId)
-    (:required [:otakiage-ritual-registry/entityId :otakiage-ritual-registry/itemName :otakiage-ritual-registry/itemDescription :otakiage-ritual-registry/registrationTimestamp :otakiage-ritual-registry/currentState :otakiage-ritual-registry/isDisposed])
-    (:invariant "An item must transition through registered → reuse_open → (handover | expired) or registered → ritual_pending → ritualized; no backward tran")
-    (:meaning "State machine governing the full lifecycle of an offering item from registration to terminal state."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-otakiage/entityId)
+    (:required [:itonami-otakiage/entityId :itonami-otakiage/itemName :itonami-otakiage/itemDescription :itonami-otakiage/registrationTimestamp :itonami-otakiage/currentLifecycleState :itonami-otakiage/isRitualized :itonami-otakiage/estimatedValue])
+    (:invariant "An item must be in exactly one lifecycle state at any time; terminal states (handover, expired, ritualized) are irreversible.")
+    (:meaning "State machine governing the lifecycle of an offering item from registration through reuse or ritualization."))
 
-  (class :otakiage-ritual-registry/ReuseRequest
+  (class :itonami-otakiage/ReuseRequest
     (:extends [:kotoba/Resource])
-    (:implements [:otakiage-ritual-registry/DomainGovernedArtifact])
-    (:primary-key :otakiage-ritual-registry/entityId)
-    (:required [:otakiage-ritual-registry/entityId :otakiage-ritual-registry/requesterName :otakiage-ritual-registry/requestTimestamp :otakiage-ritual-registry/isFulfilled])
-    (:invariant "A certificate may only be issued when the associated item is in handover or ritualized state; anchorTxHash must be non-empty if isAnchored i")
-    (:meaning "Ensures certificates are only issued for items in terminal states and anchored certificates preserve external chain references."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-otakiage/entityId)
+    (:required [:itonami-otakiage/entityId :itonami-otakiage/requesterName :itonami-otakiage/requestTimestamp :itonami-otakiage/handoverTimestamp :itonami-otakiage/expirationTimestamp :itonami-otakiage/isHandoverCompleted :itonami-otakiage/isExpired])
+    (:invariant "A Certificate may only be created when the associated RitualRequest has isRitualCompleted = true.")
+    (:meaning "Ensures that a certificate is only issued after a ritual request has been completed."))
 
-  (class :otakiage-ritual-registry/RitualRequest
+  (class :itonami-otakiage/RitualRequest
     (:extends [:kotoba/Resource])
-    (:implements [:otakiage-ritual-registry/DomainGovernedArtifact])
-    (:primary-key :otakiage-ritual-registry/entityId)
-    (:required [:otakiage-ritual-registry/entityId :otakiage-ritual-registry/requesterName :otakiage-ritual-registry/requestTimestamp :otakiage-ritual-registry/ritualType :otakiage-ritual-registry/isCompleted])
-    (:invariant "A matsuri schedule must be linked to at least one completed ritual request or fulfilled reuse request; scheduledDate must be in the future a")
-    (:meaning "Governs the scheduling of festival events tied to completed rituals or reuse handovers."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-otakiage/entityId)
+    (:required [:itonami-otakiage/entityId :itonami-otakiage/requesterName :itonami-otakiage/requestTimestamp :itonami-otakiage/ritualTimestamp :itonami-otakiage/ritualType :itonami-otakiage/isRitualCompleted])
+    (:invariant "A ReuseRequest must have isExpired = false before handoverTimestamp is set; once expired, no further handover is permitted.")
+    (:meaning "Enforces time-bound reuse requests with automatic expiration."))
 
-  (class :otakiage-ritual-registry/Certificate
+  (class :itonami-otakiage/Certificate
     (:extends [:kotoba/Resource])
-    (:implements [:otakiage-ritual-registry/DomainGovernedArtifact])
-    (:primary-key :otakiage-ritual-registry/entityId)
-    (:required [:otakiage-ritual-registry/entityId :otakiage-ritual-registry/certificateType :otakiage-ritual-registry/issuedTimestamp :otakiage-ritual-registry/anchorTxHash :otakiage-ritual-registry/isAnchored])
-    (:invariant "A reuse request can only be fulfilled when the associated item is in reuse_open state; isFulfilled becomes true only upon handover.")
-    (:meaning "Tracks the fulfillment of reuse requests through the handover action."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-otakiage/entityId)
+    (:required [:itonami-otakiage/entityId :itonami-otakiage/certificateNumber :itonami-otakiage/issuedTimestamp :itonami-otakiage/anchoredTimestamp :itonami-otakiage/isAnchored])
+    (:invariant "A MatsuriSchedule may only include certificates from items that have reached the ritualized state.")
+    (:meaning "Links completed certificates to matsuri events for ceremonial inclusion."))
 
-  (class :otakiage-ritual-registry/MatsuriSchedule
+  (class :itonami-otakiage/MatsuriSchedule
     (:extends [:kotoba/Resource])
-    (:implements [:otakiage-ritual-registry/DomainGovernedArtifact])
-    (:primary-key :otakiage-ritual-registry/entityId)
-    (:required [:otakiage-ritual-registry/entityId :otakiage-ritual-registry/eventName :otakiage-ritual-registry/scheduledDate :otakiage-ritual-registry/location :otakiage-ritual-registry/isConfirmed])
-    (:invariant "Each agent chat record must have a non-empty messageContent and a valid messageTimestamp; chatRole must be either 'user' or 'agent'.")
-    (:meaning "Ensures consultation records are properly attributed and timestamped."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-otakiage/entityId)
+    (:required [:itonami-otakiage/entityId :itonami-otakiage/eventName :itonami-otakiage/eventDate :itonami-otakiage/location :itonami-otakiage/expectedAttendees :itonami-otakiage/isConfirmed])
+    (:invariant "Every AgentChatRecord must be associated with at least one OfferingItem to provide contextual traceability.")
+    (:meaning "Maintains a record of agent consultations tied to specific offering items."))
 
-  (class :otakiage-ritual-registry/AgentChatRecord
+  (class :itonami-otakiage/AgentChatRecord
     (:extends [:kotoba/Resource])
-    (:implements [:otakiage-ritual-registry/DomainGovernedArtifact])
-    (:primary-key :otakiage-ritual-registry/entityId)
-    (:required [:otakiage-ritual-registry/entityId :otakiage-ritual-registry/messageContent :otakiage-ritual-registry/messageTimestamp :otakiage-ritual-registry/chatRole])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-otakiage/entityId)
+    (:required [:itonami-otakiage/entityId :itonami-otakiage/sessionTimestamp :itonami-otakiage/topicCategory :itonami-otakiage/resolutionSummary :itonami-otakiage/isResolved])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A recorded consultation message (相談) related to item lifecycle decisions."))
+    (:meaning "A record of a consultation session with the domain agent, capturing guidance on otakiage processes."))
 
-  (relation :otakiage-ritual-registry/itemReuseRequests
-    (:from :otakiage-ritual-registry/OfferingItem)
-    (:to :otakiage-ritual-registry/ReuseRequest)
-    (:foreign-key :otakiage-ritual-registry/entityId))
+  (relation :itonami-otakiage/itemHasReuseRequest
+    (:from :itonami-otakiage/OfferingItem)
+    (:to :itonami-otakiage/ReuseRequest)
+    (:foreign-key :itonami-otakiage/entityId))
 
-  (relation :otakiage-ritual-registry/itemRitualRequests
-    (:from :otakiage-ritual-registry/OfferingItem)
-    (:to :otakiage-ritual-registry/RitualRequest)
-    (:foreign-key :otakiage-ritual-registry/entityId))
+  (relation :itonami-otakiage/itemHasRitualRequest
+    (:from :itonami-otakiage/OfferingItem)
+    (:to :itonami-otakiage/RitualRequest)
+    (:foreign-key :itonami-otakiage/entityId))
 
-  (relation :otakiage-ritual-registry/itemCertificates
-    (:from :otakiage-ritual-registry/OfferingItem)
-    (:to :otakiage-ritual-registry/Certificate)
-    (:foreign-key :otakiage-ritual-registry/entityId))
+  (relation :itonami-otakiage/ritualRequestYieldsCertificate
+    (:from :itonami-otakiage/RitualRequest)
+    (:to :itonami-otakiage/Certificate)
+    (:foreign-key :itonami-otakiage/entityId))
 
-  (relation :otakiage-ritual-registry/ritualRequestMatsuri
-    (:from :otakiage-ritual-registry/RitualRequest)
-    (:to :otakiage-ritual-registry/MatsuriSchedule)
-    (:foreign-key :otakiage-ritual-registry/entityId))
+  (relation :itonami-otakiage/certificateIncludedInMatsuri
+    (:from :itonami-otakiage/Certificate)
+    (:to :itonami-otakiage/MatsuriSchedule)
+    (:foreign-key :itonami-otakiage/entityId))
 
-  (relation :otakiage-ritual-registry/itemAgentChats
-    (:from :otakiage-ritual-registry/OfferingItem)
-    (:to :otakiage-ritual-registry/AgentChatRecord)
-    (:foreign-key :otakiage-ritual-registry/entityId))
+  (relation :itonami-otakiage/itemHasAgentConsultation
+    (:from :itonami-otakiage/OfferingItem)
+    (:to :itonami-otakiage/AgentChatRecord)
+    (:foreign-key :itonami-otakiage/entityId))
 
-  (action :otakiage-ritual-registry/submit-offering-item
-    (:target :otakiage-ritual-registry/OfferingItem)
+  (cross-relation :itonami-otakiage/itonamiOtakiageToRepositoryAnchor
+    (:from :itonami-otakiage/OfferingItem)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-otakiage/repositoryAnchorId))
+
+  (cross-relation :itonami-otakiage/itonamiOtakiageToCanonicalParent
+    (:from :itonami-otakiage/OfferingItem)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-otakiage/canonicalTargetId))
+
+  (action :itonami-otakiage/submit-offering-item
+    (:target :itonami-otakiage/OfferingItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new item into the state machine, transitioning it to registered state."))
+    (:meaning "Register a new item into the otakiage lifecycle, transitioning it to the registered state."))
 
-  (action :otakiage-ritual-registry/request-item-reuse
-    (:target :otakiage-ritual-registry/ReuseRequest)
+  (action :itonami-otakiage/request-item-reuse
+    (:target :itonami-otakiage/ReuseRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a reuse request for an item currently in reuse_open state."))
+    (:meaning "Create a reuse request for an offering item, transitioning the item to reuse_open state."))
 
-  (action :otakiage-ritual-registry/request-item-ritual
-    (:target :otakiage-ritual-registry/RitualRequest)
+  (action :itonami-otakiage/request-item-ritual
+    (:target :itonami-otakiage/RitualRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Request a ritual (供養) for an item, transitioning it to ritual_pending."))
+    (:meaning "Create a ritual request for an offering item, transitioning the item to ritual_pending state."))
 
-  (action :otakiage-ritual-registry/issue-item-certificate
-    (:target :otakiage-ritual-registry/Certificate)
+  (action :itonami-otakiage/issue-item-certificate
+    (:target :itonami-otakiage/Certificate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Issue a certificate for a completed item lifecycle (handover or ritualized)."))
+    (:meaning "Issue a certificate documenting the completion of the otakiage process for an item."))
 
-  (action :otakiage-ritual-registry/schedule-matsuri-event
-    (:target :otakiage-ritual-registry/MatsuriSchedule)
+  (action :itonami-otakiage/schedule-matsuri-event
+    (:target :itonami-otakiage/MatsuriSchedule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Schedule a festival event associated with a completed ritual or handover."))
+    (:meaning "Schedule a matsuri event to honor ritualized items and their certificates."))
 
-  (action :otakiage-ritual-registry/record-agent-consultation
-    (:target :otakiage-ritual-registry/AgentChatRecord)
+  (action :itonami-otakiage/record-agent-consultation
+    (:target :itonami-otakiage/AgentChatRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a consultation message related to item lifecycle decisions."))
+    (:meaning "Record a consultation session with the domain agent regarding otakiage processes."))
 
 )

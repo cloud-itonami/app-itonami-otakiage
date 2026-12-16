@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OfferingItem } from './OfferingItem.js';
+import type { RitualRequest } from './RitualRequest.js';
+import type { MatsuriSchedule } from './MatsuriSchedule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,8 +18,9 @@ import type {
 
 export namespace Certificate {
   export type PropertyKeys =
-    | 'anchorTxHash'
-    | 'certificateType'
+    | 'anchoredTimestamp'
+    | 'canonicalTargetId'
+    | 'certificateNumber'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,26 +28,35 @@ export namespace Certificate {
     | 'governanceStatus'
     | 'isAnchored'
     | 'issuedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly offeringItem: $SingleLinkAccessor<OfferingItem>;
+    readonly matsuriSchedules: MatsuriSchedule.ObjectSet;
+    readonly ritualRequest: $SingleLinkAccessor<RitualRequest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnchorTxHash'
+     *   display name: 'AnchoredTimestamp'
      */
-    readonly anchorTxHash: $PropType['string'] | undefined;
+    readonly anchoredTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificateType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificateType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertificateNumber'
+     */
+    readonly certificateNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,6 +102,18 @@ export namespace Certificate {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -130,7 +153,7 @@ export interface Certificate extends $ObjectTypeDefinition {
     strictProps: Certificate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Certificate';
-    description: "A certificate issued or anchored for an item's disposal or reuse completion.";
+    description: 'An issued certificate documenting the completion of an otakiage process for an item.';
     displayName: 'Certificate';
     icon: {
       type: 'blueprint';
@@ -139,13 +162,14 @@ export interface Certificate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      offeringItem: $ObjectMetadata.Link<OfferingItem, false>;
+      matsuriSchedules: $ObjectMetadata.Link<MatsuriSchedule, true>;
+      ritualRequest: $ObjectMetadata.Link<RitualRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +178,21 @@ export interface Certificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnchorTxHash'
+       *   display name: 'AnchoredTimestamp'
        */
-      anchorTxHash: $PropertyDef<'string', 'nullable', 'single'>;
+      anchoredTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificateType'
+       *   display name: 'CanonicalTargetId'
        */
-      certificateType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertificateNumber'
+       */
+      certificateNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +235,18 @@ export interface Certificate extends $ObjectTypeDefinition {
        *   display name: 'IssuedTimestamp'
        */
       issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAgentConsultation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chatRole: {
-      displayName: 'ChatRole';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,17 +47,41 @@ export namespace recordAgentConsultation {
       nullable: false;
       type: 'string';
     };
-    messageContent: {
-      displayName: 'MessageContent';
+    isResolved: {
+      displayName: 'IsResolved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolutionSummary: {
+      displayName: 'ResolutionSummary';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    messageTimestamp: {
-      displayName: 'MessageTimestamp';
+    sessionTimestamp: {
+      displayName: 'SessionTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    topicCategory: {
+      displayName: 'TopicCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,10 +98,10 @@ export namespace recordAgentConsultation {
   };
 
   /**
-   * Record a consultation message related to item lifecycle decisions.
+   * Record a consultation session with the domain agent regarding otakiage processes.
    */
   export interface Params {
-    readonly chatRole: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -89,9 +113,17 @@ export namespace recordAgentConsultation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly messageContent: ActionParam.PrimitiveType<'string'>;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly messageTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionSummary: ActionParam.PrimitiveType<'string'>;
+
+    readonly sessionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly topicCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +133,7 @@ export namespace recordAgentConsultation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a consultation message related to item lifecycle decisions.
+     * Record a consultation session with the domain agent regarding otakiage processes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAgentConsultation.Params,
@@ -116,27 +148,31 @@ export namespace recordAgentConsultation {
 }
 
 /**
- * Record a consultation message related to item lifecycle decisions.
+ * Record a consultation session with the domain agent regarding otakiage processes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} chatRole
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} messageContent
- * @param {ActionParam.PrimitiveType<"timestamp">} messageTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} resolutionSummary
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} topicCategory
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAgentConsultation extends ActionDefinition<recordAgentConsultation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAgentConsultation';
-    description: 'Record a consultation message related to item lifecycle decisions.';
+    description: 'Record a consultation session with the domain agent regarding otakiage processes.';
     displayName: 'Record Agent Consultation';
     modifiedEntities: {
       AgentChatRecord: {

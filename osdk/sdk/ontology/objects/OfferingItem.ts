@@ -3,8 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ReuseRequest } from './ReuseRequest.js';
 import type { RitualRequest } from './RitualRequest.js';
-import type { Certificate } from './Certificate.js';
 import type { AgentChatRecord } from './AgentChatRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +21,38 @@ import type {
 
 export namespace OfferingItem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentState'
+    | 'currentLifecycleState'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedValue'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDisposed'
+    | 'isRitualized'
     | 'itemDescription'
     | 'itemName'
+    | 'ontologyVerificationState'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly agentChats: AgentChatRecord.ObjectSet;
-    readonly certificates: Certificate.ObjectSet;
+    readonly agentChatRecords: AgentChatRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly reuseRequests: ReuseRequest.ObjectSet;
     readonly ritualRequests: RitualRequest.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +62,9 @@ export namespace OfferingItem {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentState'
+     *   display name: 'CurrentLifecycleState'
      */
-    readonly currentState: $PropType['string'] | undefined;
+    readonly currentLifecycleState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,6 +80,12 @@ export namespace OfferingItem {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedValue'
+     */
+    readonly estimatedValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,9 +98,9 @@ export namespace OfferingItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsDisposed'
+     *   display name: 'IsRitualized'
      */
-    readonly isDisposed: $PropType['boolean'] | undefined;
+    readonly isRitualized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +116,21 @@ export namespace OfferingItem {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +173,7 @@ export interface OfferingItem extends $ObjectTypeDefinition {
     strictProps: OfferingItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OfferingItem';
-    description: 'An item registered for reuse or ritual disposal (お焚き上げ), tracked through a state machine.';
+    description: 'A physical item registered for the otakiage lifecycle, tracked through a state machine from registration through reuse or ritualization.';
     displayName: 'Offering Item';
     icon: {
       type: 'blueprint';
@@ -152,14 +182,15 @@ export interface OfferingItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agentChats: $ObjectMetadata.Link<AgentChatRecord, true>;
-      certificates: $ObjectMetadata.Link<Certificate, true>;
+      agentChatRecords: $ObjectMetadata.Link<AgentChatRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       reuseRequests: $ObjectMetadata.Link<ReuseRequest, true>;
       ritualRequests: $ObjectMetadata.Link<RitualRequest, true>;
     };
@@ -170,15 +201,21 @@ export interface OfferingItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentState'
+       *   display name: 'CurrentLifecycleState'
        */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
+      currentLifecycleState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +231,12 @@ export interface OfferingItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedValue'
+       */
+      estimatedValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,9 +249,9 @@ export interface OfferingItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDisposed'
+       *   display name: 'IsRitualized'
        */
-      isDisposed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRitualized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,9 +267,21 @@ export interface OfferingItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AgentChatRecord,
   Certificate,
+  RepositoryAnchor,
   MatsuriSchedule,
+  SekaiShushuDomain,
   OfferingItem,
   ReuseRequest,
   RitualRequest,

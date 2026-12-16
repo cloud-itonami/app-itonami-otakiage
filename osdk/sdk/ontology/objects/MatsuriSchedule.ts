@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RitualRequest } from './RitualRequest.js';
+import type { Certificate } from './Certificate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace MatsuriSchedule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'eventDate'
     | 'eventName'
     | 'executionMode'
+    | 'expectedAttendees'
     | 'governanceStatus'
     | 'isConfirmed'
     | 'location'
-    | 'scheduledDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ritualRequest: $SingleLinkAccessor<RitualRequest>;
+    readonly certificate: $SingleLinkAccessor<Certificate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +65,12 @@ export namespace MatsuriSchedule {
     /**
      *   property status: active
      *
+     *   display name: 'EventDate'
+     */
+    readonly eventDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EventName'
      */
     readonly eventName: $PropType['string'] | undefined;
@@ -64,6 +80,12 @@ export namespace MatsuriSchedule {
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExpectedAttendees'
+     */
+    readonly expectedAttendees: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +107,15 @@ export namespace MatsuriSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface MatsuriSchedule extends $ObjectTypeDefinition {
     strictProps: MatsuriSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MatsuriSchedule';
-    description: 'A scheduled festival (お祭り) event associated with completed rituals or reuse handovers.';
+    description: 'A scheduled matsuri (festival) event associated with the completion of ritualized items.';
     displayName: 'Matsuri Schedule';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface MatsuriSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ritualRequest: $ObjectMetadata.Link<RitualRequest, false>;
+      certificate: $ObjectMetadata.Link<Certificate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +206,12 @@ export interface MatsuriSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EventDate'
+       */
+      eventDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EventName'
        */
       eventName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -181,6 +221,12 @@ export interface MatsuriSchedule extends $ObjectTypeDefinition {
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExpectedAttendees'
+       */
+      expectedAttendees: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +248,15 @@ export interface MatsuriSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
