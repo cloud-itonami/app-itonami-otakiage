@@ -2,7 +2,7 @@
   "actionTypes": {
     "issue-item-certificate": {
       "apiName": "issue-item-certificate",
-      "description": "Issue a certificate for a completed item lifecycle (handover or ritualized).",
+      "description": "Issue a certificate documenting the completion of the otakiage process for an item.",
       "displayName": "Issue Item Certificate",
       "operations": [
         {
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "anchorTxHash": {
+        "anchoredTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AnchorTxHash",
+          "displayName": "AnchoredTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "certificateType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CertificateType",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certificateNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertificateNumber",
           "required": true,
           "typeClasses": []
         },
@@ -136,6 +145,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -160,7 +187,7 @@
     },
     "record-agent-consultation": {
       "apiName": "record-agent-consultation",
-      "description": "Record a consultation message related to item lifecycle decisions.",
+      "description": "Record a consultation session with the domain agent regarding otakiage processes.",
       "displayName": "Record Agent Consultation",
       "operations": [
         {
@@ -169,13 +196,13 @@
         }
       ],
       "parameters": {
-        "chatRole": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChatRole",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,21 +294,57 @@
             }
           }
         },
-        "messageContent": {
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MessageContent",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResolutionSummary",
           "required": true,
           "typeClasses": []
         },
-        "messageTimestamp": {
+        "sessionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "MessageTimestamp",
+          "displayName": "SessionTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "topicCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TopicCategory",
           "required": true,
           "typeClasses": []
         },
@@ -309,7 +372,7 @@
     },
     "request-item-reuse": {
       "apiName": "request-item-reuse",
-      "description": "Create a reuse request for an item currently in reuse_open state.",
+      "description": "Create a reuse request for an offering item, transitioning the item to reuse_open state.",
       "displayName": "Request Item Reuse",
       "operations": [
         {
@@ -318,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -372,6 +444,15 @@
             }
           }
         },
+        "expirationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpirationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -407,13 +488,49 @@
             }
           }
         },
-        "isFulfilled": {
+        "handoverTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "HandoverTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "isExpired": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFulfilled",
-          "required": true,
+          "displayName": "IsExpired",
+          "required": false,
+          "typeClasses": []
+        },
+        "isHandoverCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsHandoverCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "requestTimestamp": {
@@ -458,7 +575,7 @@
     },
     "request-item-ritual": {
       "apiName": "request-item-ritual",
-      "description": "Request a ritual (供養) for an item, transitioning it to ritual_pending.",
+      "description": "Create a ritual request for an offering item, transitioning the item to ritual_pending state.",
       "displayName": "Request Item Ritual",
       "operations": [
         {
@@ -467,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -556,12 +682,30 @@
             }
           }
         },
-        "isCompleted": {
+        "isRitualCompleted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCompleted",
+          "displayName": "IsRitualCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -583,13 +727,22 @@
           "required": true,
           "typeClasses": []
         },
+        "ritualTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RitualTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
         "ritualType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "RitualType",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -616,7 +769,7 @@
     },
     "schedule-matsuri-event": {
       "apiName": "schedule-matsuri-event",
-      "description": "Schedule a festival event associated with a completed ritual or handover.",
+      "description": "Schedule a matsuri event to honor ritualized items and their certificates.",
       "displayName": "Schedule Matsuri Event",
       "operations": [
         {
@@ -625,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -649,6 +811,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EventDate",
           "required": true,
           "typeClasses": []
         },
@@ -687,6 +858,15 @@
               }
             }
           }
+        },
+        "expectedAttendees": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ExpectedAttendees",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -741,13 +921,22 @@
           "required": true,
           "typeClasses": []
         },
-        "scheduledDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ScheduledDate",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -774,7 +963,7 @@
     },
     "submit-offering-item": {
       "apiName": "submit-offering-item",
-      "description": "Register a new item into the state machine, transitioning it to registered state.",
+      "description": "Register a new item into the otakiage lifecycle, transitioning it to the registered state.",
       "displayName": "Submit Offering Item",
       "operations": [
         {
@@ -783,6 +972,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -792,12 +990,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currentState": {
+        "currentLifecycleState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CurrentState",
+          "displayName": "CurrentLifecycleState",
           "required": false,
           "typeClasses": []
         },
@@ -817,6 +1015,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedValue",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -881,12 +1088,12 @@
             }
           }
         },
-        "isDisposed": {
+        "isRitualized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDisposed",
+          "displayName": "IsRitualized",
           "required": false,
           "typeClasses": []
         },
@@ -908,6 +1115,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -915,6 +1131,15 @@
           "description": "",
           "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -942,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-otakiage under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AgentChatRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1065,7 +1282,7 @@
           "cardinality": "ONE",
           "displayName": "offeringItem",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OfferingItem.item-agent-chats.AgentChatRecord",
+          "linkTypeRid": "ri.OfferingItem.item-has-agent-consultation.AgentChatRecord",
           "objectTypeApiName": "OfferingItem",
           "status": "ACTIVE"
         }
@@ -1074,7 +1291,7 @@
         "aliases": [],
         "apiName": "AgentChatRecord",
         "datasources": [],
-        "description": "A recorded consultation message (相談) related to item lifecycle decisions.",
+        "description": "A record of a consultation session with the domain agent, capturing guidance on otakiage processes.",
         "displayName": "Agent Chat Record",
         "icon": {
           "color": "#2D72D2",
@@ -1084,12 +1301,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chatRole": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChatRole",
-            "rid": "ri.AgentChatRecord.chatRole",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AgentChatRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1156,24 +1373,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "messageContent": {
+          "isResolved": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "MessageContent",
-            "rid": "ri.AgentChatRecord.messageContent",
+            "displayName": "IsResolved",
+            "rid": "ri.AgentChatRecord.isResolved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "messageTimestamp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AgentChatRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AgentChatRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResolutionSummary",
+            "rid": "ri.AgentChatRecord.resolutionSummary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "MessageTimestamp",
-            "rid": "ri.AgentChatRecord.messageTimestamp",
+            "displayName": "SessionTimestamp",
+            "rid": "ri.AgentChatRecord.sessionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topicCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TopicCategory",
+            "rid": "ri.AgentChatRecord.topicCategory",
             "status": {
               "type": "active"
             },
@@ -1214,7 +1479,7 @@
     "Certificate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1223,12 +1488,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "offeringItem",
+          "apiName": "ritualRequest",
           "cardinality": "ONE",
-          "displayName": "offeringItem",
+          "displayName": "ritualRequest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OfferingItem.item-certificates.Certificate",
-          "objectTypeApiName": "OfferingItem",
+          "linkTypeRid": "ri.RitualRequest.ritual-request-yields-certificate.Certificate",
+          "objectTypeApiName": "RitualRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "matsuriSchedules",
+          "cardinality": "MANY",
+          "displayName": "matsuriSchedules",
+          "linkTypeRid": "ri.Certificate.certificate-included-in-matsuri.MatsuriSchedule",
+          "objectTypeApiName": "MatsuriSchedule",
           "status": "ACTIVE"
         }
       ],
@@ -1236,7 +1509,7 @@
         "aliases": [],
         "apiName": "Certificate",
         "datasources": [],
-        "description": "A certificate issued or anchored for an item's disposal or reuse completion.",
+        "description": "An issued certificate documenting the completion of an otakiage process for an item.",
         "displayName": "Certificate",
         "icon": {
           "color": "#2D72D2",
@@ -1246,24 +1519,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "anchorTxHash": {
+          "anchoredTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "AnchorTxHash",
-            "rid": "ri.Certificate.anchorTxHash",
+            "displayName": "AnchoredTimestamp",
+            "rid": "ri.Certificate.anchoredTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "certificateType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CertificateType",
-            "rid": "ri.Certificate.certificateType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Certificate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certificateNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CertificateNumber",
+            "rid": "ri.Certificate.certificateNumber",
             "status": {
               "type": "active"
             },
@@ -1354,6 +1639,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Certificate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Certificate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1388,7 +1697,7 @@
     "MatsuriSchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1397,12 +1706,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "ritualRequest",
+          "apiName": "certificate",
           "cardinality": "ONE",
-          "displayName": "ritualRequest",
+          "displayName": "certificate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RitualRequest.ritual-request-matsuri.MatsuriSchedule",
-          "objectTypeApiName": "RitualRequest",
+          "linkTypeRid": "ri.Certificate.certificate-included-in-matsuri.MatsuriSchedule",
+          "objectTypeApiName": "Certificate",
           "status": "ACTIVE"
         }
       ],
@@ -1410,7 +1719,7 @@
         "aliases": [],
         "apiName": "MatsuriSchedule",
         "datasources": [],
-        "description": "A scheduled festival (お祭り) event associated with completed rituals or reuse handovers.",
+        "description": "A scheduled matsuri (festival) event associated with the completion of ritualized items.",
         "displayName": "Matsuri Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -1420,6 +1729,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MatsuriSchedule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1456,6 +1777,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "eventDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EventDate",
+            "rid": "ri.MatsuriSchedule.eventDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "eventName": {
             "dataType": {
               "type": "string"
@@ -1474,6 +1807,18 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.MatsuriSchedule.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expectedAttendees": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ExpectedAttendees",
+            "rid": "ri.MatsuriSchedule.expectedAttendees",
             "status": {
               "type": "active"
             },
@@ -1516,12 +1861,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scheduledDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ScheduledDate",
-            "rid": "ri.MatsuriSchedule.scheduledDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MatsuriSchedule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MatsuriSchedule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1562,7 +1919,7 @@
     "OfferingItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1574,7 +1931,7 @@
           "apiName": "reuseRequests",
           "cardinality": "MANY",
           "displayName": "reuseRequests",
-          "linkTypeRid": "ri.OfferingItem.item-reuse-requests.ReuseRequest",
+          "linkTypeRid": "ri.OfferingItem.item-has-reuse-request.ReuseRequest",
           "objectTypeApiName": "ReuseRequest",
           "status": "ACTIVE"
         },
@@ -1582,24 +1939,34 @@
           "apiName": "ritualRequests",
           "cardinality": "MANY",
           "displayName": "ritualRequests",
-          "linkTypeRid": "ri.OfferingItem.item-ritual-requests.RitualRequest",
+          "linkTypeRid": "ri.OfferingItem.item-has-ritual-request.RitualRequest",
           "objectTypeApiName": "RitualRequest",
           "status": "ACTIVE"
         },
         {
-          "apiName": "certificates",
+          "apiName": "agentChatRecords",
           "cardinality": "MANY",
-          "displayName": "certificates",
-          "linkTypeRid": "ri.OfferingItem.item-certificates.Certificate",
-          "objectTypeApiName": "Certificate",
+          "displayName": "agentChatRecords",
+          "linkTypeRid": "ri.OfferingItem.item-has-agent-consultation.AgentChatRecord",
+          "objectTypeApiName": "AgentChatRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "agentChats",
-          "cardinality": "MANY",
-          "displayName": "agentChats",
-          "linkTypeRid": "ri.OfferingItem.item-agent-chats.AgentChatRecord",
-          "objectTypeApiName": "AgentChatRecord",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-otakiage-to-repository-anchor.OfferingItem",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-otakiage-to-canonical-parent.OfferingItem",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1607,7 +1974,7 @@
         "aliases": [],
         "apiName": "OfferingItem",
         "datasources": [],
-        "description": "An item registered for reuse or ritual disposal (お焚き上げ), tracked through a state machine.",
+        "description": "A physical item registered for the otakiage lifecycle, tracked through a state machine from registration through reuse or ritualization.",
         "displayName": "Offering Item",
         "icon": {
           "color": "#2D72D2",
@@ -1617,6 +1984,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OfferingItem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1629,12 +2008,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentState": {
+          "currentLifecycleState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurrentState",
-            "rid": "ri.OfferingItem.currentState",
+            "displayName": "CurrentLifecycleState",
+            "rid": "ri.OfferingItem.currentLifecycleState",
             "status": {
               "type": "active"
             },
@@ -1665,6 +2044,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedValue",
+            "rid": "ri.OfferingItem.estimatedValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1689,12 +2080,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDisposed": {
+          "isRitualized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDisposed",
-            "rid": "ri.OfferingItem.isDisposed",
+            "displayName": "IsRitualized",
+            "rid": "ri.OfferingItem.isRitualized",
             "status": {
               "type": "active"
             },
@@ -1725,12 +2116,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OfferingItem.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.OfferingItem.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OfferingItem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1771,7 +2186,7 @@
     "ReuseRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1784,7 +2199,7 @@
           "cardinality": "ONE",
           "displayName": "offeringItem",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OfferingItem.item-reuse-requests.ReuseRequest",
+          "linkTypeRid": "ri.OfferingItem.item-has-reuse-request.ReuseRequest",
           "objectTypeApiName": "OfferingItem",
           "status": "ACTIVE"
         }
@@ -1793,7 +2208,7 @@
         "aliases": [],
         "apiName": "ReuseRequest",
         "datasources": [],
-        "description": "A request to reuse an offering item, linking a requester to a specific item in reuse_open state.",
+        "description": "A request to reuse an offering item, including handover tracking and expiration.",
         "displayName": "Reuse Request",
         "icon": {
           "color": "#2D72D2",
@@ -1803,6 +2218,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReuseRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1851,6 +2278,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expirationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpirationTimestamp",
+            "rid": "ri.ReuseRequest.expirationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1863,12 +2302,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFulfilled": {
+          "handoverTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "HandoverTimestamp",
+            "rid": "ri.ReuseRequest.handoverTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isExpired": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFulfilled",
-            "rid": "ri.ReuseRequest.isFulfilled",
+            "displayName": "IsExpired",
+            "rid": "ri.ReuseRequest.isExpired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isHandoverCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsHandoverCompleted",
+            "rid": "ri.ReuseRequest.isHandoverCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReuseRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReuseRequest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1933,7 +2420,7 @@
     "RitualRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1946,16 +2433,16 @@
           "cardinality": "ONE",
           "displayName": "offeringItem",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OfferingItem.item-ritual-requests.RitualRequest",
+          "linkTypeRid": "ri.OfferingItem.item-has-ritual-request.RitualRequest",
           "objectTypeApiName": "OfferingItem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "matsuriSchedules",
+          "apiName": "certificates",
           "cardinality": "MANY",
-          "displayName": "matsuriSchedules",
-          "linkTypeRid": "ri.RitualRequest.ritual-request-matsuri.MatsuriSchedule",
-          "objectTypeApiName": "MatsuriSchedule",
+          "displayName": "certificates",
+          "linkTypeRid": "ri.RitualRequest.ritual-request-yields-certificate.Certificate",
+          "objectTypeApiName": "Certificate",
           "status": "ACTIVE"
         }
       ],
@@ -1963,7 +2450,7 @@
         "aliases": [],
         "apiName": "RitualRequest",
         "datasources": [],
-        "description": "A request to perform a ritual (供養) on an item, transitioning it to ritual_pending state.",
+        "description": "A request to perform a ritual (供養) on an offering item, tracking the ritualization process.",
         "displayName": "Ritual Request",
         "icon": {
           "color": "#2D72D2",
@@ -1973,6 +2460,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RitualRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2033,12 +2532,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "isRitualCompleted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.RitualRequest.isCompleted",
+            "displayName": "IsRitualCompleted",
+            "rid": "ri.RitualRequest.isRitualCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RitualRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RitualRequest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2063,6 +2586,18 @@
             },
             "displayName": "RequesterName",
             "rid": "ri.RitualRequest.requesterName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ritualTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RitualTimestamp",
+            "rid": "ri.RitualRequest.ritualTimestamp",
             "status": {
               "type": "active"
             },
@@ -2111,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOtakiageGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiOtakiageGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-otakiage-to-repository-anchor.OfferingItem",
+          "objectTypeApiName": "OfferingItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOtakiageDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiOtakiageDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-otakiage-to-canonical-parent.OfferingItem",
+          "objectTypeApiName": "OfferingItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOtakiage",
-    "description": "Ontology for tracking items through their lifecycle from registration through reuse, expiry, and ritual disposal, with certificates and festival scheduling.",
-    "displayName": "Otakiage Ritual Registry",
+    "description": "Domain ontology for the Otakiage (お焚き上げ) ritual-item lifecycle, covering item registration, reuse requests, ritual requests, certificates, matsuri scheduling, and agent consultations.",
+    "displayName": "Otakiage Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-otakiage-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

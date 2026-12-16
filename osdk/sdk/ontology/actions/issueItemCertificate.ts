@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueItemCertificate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anchorTxHash: {
-      displayName: 'AnchorTxHash';
+    anchoredTimestamp: {
+      displayName: 'AnchoredTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    certificateType: {
-      displayName: 'CertificateType';
+    certificateNumber: {
+      displayName: 'CertificateNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,6 +71,18 @@ export namespace issueItemCertificate {
       nullable: false;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,12 +98,14 @@ export namespace issueItemCertificate {
   };
 
   /**
-   * Issue a certificate for a completed item lifecycle (handover or ritualized).
+   * Issue a certificate documenting the completion of the otakiage process for an item.
    */
   export interface Params {
-    readonly anchorTxHash: ActionParam.PrimitiveType<'string'>;
+    readonly anchoredTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly certificateType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly certificateNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,6 +121,10 @@ export namespace issueItemCertificate {
 
     readonly issuedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +133,7 @@ export namespace issueItemCertificate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue a certificate for a completed item lifecycle (handover or ritualized).
+     * Issue a certificate documenting the completion of the otakiage process for an item.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueItemCertificate.Params,
@@ -124,14 +148,15 @@ export namespace issueItemCertificate {
 }
 
 /**
- * Issue a certificate for a completed item lifecycle (handover or ritualized).
+ * Issue a certificate documenting the completion of the otakiage process for an item.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} anchorTxHash
- * @param {ActionParam.PrimitiveType<"string">} certificateType
+ * @param {ActionParam.PrimitiveType<"timestamp">} anchoredTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} certificateNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -139,13 +164,15 @@ export namespace issueItemCertificate {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isAnchored]
  * @param {ActionParam.PrimitiveType<"timestamp">} issuedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueItemCertificate extends ActionDefinition<issueItemCertificate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueItemCertificate';
-    description: 'Issue a certificate for a completed item lifecycle (handover or ritualized).';
+    description: 'Issue a certificate documenting the completion of the otakiage process for an item.';
     displayName: 'Issue Item Certificate';
     modifiedEntities: {
       Certificate: {

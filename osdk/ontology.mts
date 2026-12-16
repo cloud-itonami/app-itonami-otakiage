@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-otakiage under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objOfferingItem = defineObject({
   apiName: "OfferingItem",
   displayName: "Offering Item",
   pluralDisplayName: "Offering Items",
-  description: "An item registered for reuse or ritual disposal (お焚き上げ), tracked through a state machine.",
+  description: "A physical item registered for the otakiage lifecycle, tracked through a state machine from registration through reuse or ritualization.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,12 +137,16 @@ export const objOfferingItem = defineObject({
     itemName: str(),
     itemDescription: str(),
     registrationTimestamp: ts(),
-    currentState: str(),
-    isDisposed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    currentLifecycleState: str(),
+    isRitualized: bool(),
+    estimatedValue: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +156,7 @@ export const objReuseRequest = defineObject({
   apiName: "ReuseRequest",
   displayName: "Reuse Request",
   pluralDisplayName: "Reuse Requests",
-  description: "A request to reuse an offering item, linking a requester to a specific item in reuse_open state.",
+  description: "A request to reuse an offering item, including handover tracking and expiration.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -116,11 +164,17 @@ export const objReuseRequest = defineObject({
     entityId: str(),
     requesterName: str(),
     requestTimestamp: ts(),
-    isFulfilled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    handoverTimestamp: ts(),
+    expirationTimestamp: ts(),
+    isHandoverCompleted: bool(),
+    isExpired: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,7 +184,7 @@ export const objRitualRequest = defineObject({
   apiName: "RitualRequest",
   displayName: "Ritual Request",
   pluralDisplayName: "Ritual Requests",
-  description: "A request to perform a ritual (供養) on an item, transitioning it to ritual_pending state.",
+  description: "A request to perform a ritual (供養) on an offering item, tracking the ritualization process.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -138,12 +192,16 @@ export const objRitualRequest = defineObject({
     entityId: str(),
     requesterName: str(),
     requestTimestamp: ts(),
+    ritualTimestamp: ts(),
     ritualType: str(),
-    isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isRitualCompleted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,20 +211,23 @@ export const objCertificate = defineObject({
   apiName: "Certificate",
   displayName: "Certificate",
   pluralDisplayName: "Certificates",
-  description: "A certificate issued or anchored for an item's disposal or reuse completion.",
+  description: "An issued certificate documenting the completion of an otakiage process for an item.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    certificateType: str(),
+    certificateNumber: str(),
     issuedTimestamp: ts(),
-    anchorTxHash: str(),
+    anchoredTimestamp: ts(),
     isAnchored: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +237,24 @@ export const objMatsuriSchedule = defineObject({
   apiName: "MatsuriSchedule",
   displayName: "Matsuri Schedule",
   pluralDisplayName: "Matsuri Schedules",
-  description: "A scheduled festival (お祭り) event associated with completed rituals or reuse handovers.",
+  description: "A scheduled matsuri (festival) event associated with the completion of ritualized items.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     eventName: str(),
-    scheduledDate: ts(),
+    eventDate: ts(),
     location: str(),
+    expectedAttendees: int(),
     isConfirmed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,26 +264,30 @@ export const objAgentChatRecord = defineObject({
   apiName: "AgentChatRecord",
   displayName: "Agent Chat Record",
   pluralDisplayName: "Agent Chat Records",
-  description: "A recorded consultation message (相談) related to item lifecycle decisions.",
+  description: "A record of a consultation session with the domain agent, capturing guidance on otakiage processes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    messageContent: str(),
-    messageTimestamp: ts(),
-    chatRole: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sessionTimestamp: ts(),
+    topicCategory: str(),
+    resolutionSummary: str(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkItemReuseRequests = defineLink({
-  apiName: "itemReuseRequests",
+export const linkItemHasReuseRequest = defineLink({
+  apiName: "itemHasReuseRequest",
   one: {
     object: objOfferingItem,
     metadata: {
@@ -240,8 +309,8 @@ export const linkItemReuseRequests = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkItemRitualRequests = defineLink({
-  apiName: "itemRitualRequests",
+export const linkItemHasRitualRequest = defineLink({
+  apiName: "itemHasRitualRequest",
   one: {
     object: objOfferingItem,
     metadata: {
@@ -263,10 +332,10 @@ export const linkItemRitualRequests = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkItemCertificates = defineLink({
-  apiName: "itemCertificates",
+export const linkRitualRequestYieldsCertificate = defineLink({
+  apiName: "ritualRequestYieldsCertificate",
   one: {
-    object: objOfferingItem,
+    object: objRitualRequest,
     metadata: {
       apiName: "certificates",
       displayName: "certificates",
@@ -277,19 +346,19 @@ export const linkItemCertificates = defineLink({
   toMany: {
     object: objCertificate,
     metadata: {
-      apiName: "offeringItem",
-      displayName: "offeringItem",
-      pluralDisplayName: "offeringItem",
+      apiName: "ritualRequest",
+      displayName: "ritualRequest",
+      pluralDisplayName: "ritualRequest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRitualRequestMatsuri = defineLink({
-  apiName: "ritualRequestMatsuri",
+export const linkCertificateIncludedInMatsuri = defineLink({
+  apiName: "certificateIncludedInMatsuri",
   one: {
-    object: objRitualRequest,
+    object: objCertificate,
     metadata: {
       apiName: "matsuriSchedules",
       displayName: "matsuriSchedules",
@@ -300,23 +369,23 @@ export const linkRitualRequestMatsuri = defineLink({
   toMany: {
     object: objMatsuriSchedule,
     metadata: {
-      apiName: "ritualRequest",
-      displayName: "ritualRequest",
-      pluralDisplayName: "ritualRequest",
+      apiName: "certificate",
+      displayName: "certificate",
+      pluralDisplayName: "certificate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkItemAgentChats = defineLink({
-  apiName: "itemAgentChats",
+export const linkItemHasAgentConsultation = defineLink({
+  apiName: "itemHasAgentConsultation",
   one: {
     object: objOfferingItem,
     metadata: {
-      apiName: "agentChats",
-      displayName: "agentChats",
-      pluralDisplayName: "agentChats",
+      apiName: "agentChatRecords",
+      displayName: "agentChatRecords",
+      pluralDisplayName: "agentChatRecords",
       visibility: "NORMAL",
     },
   },
@@ -332,11 +401,57 @@ export const linkItemAgentChats = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiOtakiageToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOtakiageGovernedRecords",
+      displayName: "itonamiOtakiageGovernedRecords",
+      pluralDisplayName: "itonamiOtakiageGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOfferingItem,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiOtakiageToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOtakiageDomainItems",
+      displayName: "itonamiOtakiageDomainItems",
+      pluralDisplayName: "itonamiOtakiageDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOfferingItem,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionSubmitOfferingItem = defineCreateObjectAction({
   objectType: objOfferingItem,
   apiName: "submit-offering-item",
   displayName: "Submit Offering Item",
-  description: "Register a new item into the state machine, transitioning it to registered state.",
+  description: "Register a new item into the otakiage lifecycle, transitioning it to the registered state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -355,13 +470,13 @@ export const actionRequestItemReuse = defineCreateObjectAction({
   objectType: objReuseRequest,
   apiName: "request-item-reuse",
   displayName: "Request Item Reuse",
-  description: "Create a reuse request for an item currently in reuse_open state.",
+  description: "Create a reuse request for an offering item, transitioning the item to reuse_open state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     requesterName: reqStr(),
     requestTimestamp: reqTs(),
-    isFulfilled: reqBool(),
+    handoverTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -374,13 +489,13 @@ export const actionRequestItemRitual = defineCreateObjectAction({
   objectType: objRitualRequest,
   apiName: "request-item-ritual",
   displayName: "Request Item Ritual",
-  description: "Request a ritual (供養) for an item, transitioning it to ritual_pending.",
+  description: "Create a ritual request for an offering item, transitioning the item to ritual_pending state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     requesterName: reqStr(),
     requestTimestamp: reqTs(),
-    ritualType: reqStr(),
+    ritualTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -393,13 +508,13 @@ export const actionIssueItemCertificate = defineCreateObjectAction({
   objectType: objCertificate,
   apiName: "issue-item-certificate",
   displayName: "Issue Item Certificate",
-  description: "Issue a certificate for a completed item lifecycle (handover or ritualized).",
+  description: "Issue a certificate documenting the completion of the otakiage process for an item.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    certificateType: reqStr(),
+    certificateNumber: reqStr(),
     issuedTimestamp: reqTs(),
-    anchorTxHash: reqStr(),
+    anchoredTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -412,12 +527,12 @@ export const actionScheduleMatsuriEvent = defineCreateObjectAction({
   objectType: objMatsuriSchedule,
   apiName: "schedule-matsuri-event",
   displayName: "Schedule Matsuri Event",
-  description: "Schedule a festival event associated with a completed ritual or handover.",
+  description: "Schedule a matsuri event to honor ritualized items and their certificates.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     eventName: reqStr(),
-    scheduledDate: reqTs(),
+    eventDate: reqTs(),
     location: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -431,13 +546,13 @@ export const actionRecordAgentConsultation = defineCreateObjectAction({
   objectType: objAgentChatRecord,
   apiName: "record-agent-consultation",
   displayName: "Record Agent Consultation",
-  description: "Record a consultation message related to item lifecycle decisions.",
+  description: "Record a consultation session with the domain agent regarding otakiage processes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    messageContent: reqStr(),
-    messageTimestamp: reqTs(),
-    chatRole: reqStr(),
+    sessionTimestamp: reqTs(),
+    topicCategory: reqStr(),
+    resolutionSummary: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

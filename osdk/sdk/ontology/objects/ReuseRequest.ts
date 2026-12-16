@@ -17,12 +17,18 @@ import type {
 
 export namespace ReuseRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expirationTimestamp'
     | 'governanceStatus'
-    | 'isFulfilled'
+    | 'handoverTimestamp'
+    | 'isExpired'
+    | 'isHandoverCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requesterName'
     | 'requestTimestamp'
     | 'updatedAt'
@@ -33,6 +39,12 @@ export namespace ReuseRequest {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +72,45 @@ export namespace ReuseRequest {
     /**
      *   property status: active
      *
+     *   display name: 'ExpirationTimestamp'
+     */
+    readonly expirationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFulfilled'
+     *   display name: 'HandoverTimestamp'
      */
-    readonly isFulfilled: $PropType['boolean'] | undefined;
+    readonly handoverTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsExpired'
+     */
+    readonly isExpired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsHandoverCompleted'
+     */
+    readonly isHandoverCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +165,7 @@ export interface ReuseRequest extends $ObjectTypeDefinition {
     strictProps: ReuseRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReuseRequest';
-    description: 'A request to reuse an offering item, linking a requester to a specific item in reuse_open state.';
+    description: 'A request to reuse an offering item, including handover tracking and expiration.';
     displayName: 'Reuse Request';
     icon: {
       type: 'blueprint';
@@ -132,10 +174,10 @@ export interface ReuseRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       offeringItem: $ObjectMetadata.Link<OfferingItem, false>;
@@ -144,6 +186,12 @@ export interface ReuseRequest extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,15 +219,45 @@ export interface ReuseRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpirationTimestamp'
+       */
+      expirationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFulfilled'
+       *   display name: 'HandoverTimestamp'
        */
-      isFulfilled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      handoverTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsExpired'
+       */
+      isExpired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsHandoverCompleted'
+       */
+      isHandoverCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-otakiage" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-otakiage-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.otakiageritualregistry" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.itonamiotakiage" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiOtakiage" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Otakiage Ritual Registry" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for tracking items through their lifecycle from registration through reuse, expiry, and ritual disposal, with certificates and festival scheduling." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/otakiage-ritual-registry-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Otakiage Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Domain ontology for the Otakiage (お焚き上げ) ritual-item lifecycle, covering item registration, reuse requests, ritual requests, certificates, matsuri scheduling, and agent consultations." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "itonamiOtakiageToRepositoryAnchor",
+    "fromObject": "OfferingItem",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "itonamiOtakiageToCanonicalParent",
+    "fromObject": "OfferingItem",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
+export const SDK_PACKAGE_NAME = "@itonami/itonami-otakiage-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;

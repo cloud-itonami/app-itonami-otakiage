@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace requestItemRitual {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,23 @@ export namespace requestItemRitual {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    isRitualCompleted: {
+      displayName: 'IsRitualCompleted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     requesterName: {
       displayName: 'RequesterName';
@@ -59,10 +77,16 @@ export namespace requestItemRitual {
       nullable: false;
       type: 'timestamp';
     };
+    ritualTimestamp: {
+      displayName: 'RitualTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     ritualType: {
       displayName: 'RitualType';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,9 +104,11 @@ export namespace requestItemRitual {
   };
 
   /**
-   * Request a ritual (供養) for an item, transitioning it to ritual_pending.
+   * Create a ritual request for an offering item, transitioning the item to ritual_pending state.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,19 @@ export namespace requestItemRitual {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRitualCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requesterName: ActionParam.PrimitiveType<'string'>;
 
     readonly requestTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly ritualType: ActionParam.PrimitiveType<'string'>;
+    readonly ritualTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ritualType?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace requestItemRitual {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Request a ritual (供養) for an item, transitioning it to ritual_pending.
+     * Create a ritual request for an offering item, transitioning the item to ritual_pending state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: requestItemRitual.Params,
@@ -124,28 +156,32 @@ export namespace requestItemRitual {
 }
 
 /**
- * Request a ritual (供養) for an item, transitioning it to ritual_pending.
+ * Create a ritual request for an offering item, transitioning the item to ritual_pending state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRitualCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} requesterName
  * @param {ActionParam.PrimitiveType<"timestamp">} requestTimestamp
- * @param {ActionParam.PrimitiveType<"string">} ritualType
+ * @param {ActionParam.PrimitiveType<"timestamp">} ritualTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ritualType]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface requestItemRitual extends ActionDefinition<requestItemRitual.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'requestItemRitual';
-    description: 'Request a ritual (供養) for an item, transitioning it to ritual_pending.';
+    description: 'Create a ritual request for an offering item, transitioning the item to ritual_pending state.';
     displayName: 'Request Item Ritual';
     modifiedEntities: {
       RitualRequest: {

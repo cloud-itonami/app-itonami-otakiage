@@ -17,14 +17,18 @@ import type {
 
 export namespace AgentChatRecord {
   export type PropertyKeys =
-    | 'chatRole'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'messageContent'
-    | 'messageTimestamp'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolutionSummary'
+    | 'sessionTimestamp'
+    | 'topicCategory'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,9 +40,9 @@ export namespace AgentChatRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ChatRole'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chatRole: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +76,39 @@ export namespace AgentChatRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MessageContent'
+     *   display name: 'IsResolved'
      */
-    readonly messageContent: $PropType['string'] | undefined;
+    readonly isResolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MessageTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly messageTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionSummary'
+     */
+    readonly resolutionSummary: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionTimestamp'
+     */
+    readonly sessionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopicCategory'
+     */
+    readonly topicCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface AgentChatRecord extends $ObjectTypeDefinition {
     strictProps: AgentChatRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AgentChatRecord';
-    description: 'A recorded consultation message (相談) related to item lifecycle decisions.';
+    description: 'A record of a consultation session with the domain agent, capturing guidance on otakiage processes.';
     displayName: 'Agent Chat Record';
     icon: {
       type: 'blueprint';
@@ -132,10 +160,10 @@ export interface AgentChatRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       offeringItem: $ObjectMetadata.Link<OfferingItem, false>;
@@ -147,9 +175,9 @@ export interface AgentChatRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChatRole'
+       *   display name: 'CanonicalTargetId'
        */
-      chatRole: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +211,39 @@ export interface AgentChatRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MessageContent'
+       *   display name: 'IsResolved'
        */
-      messageContent: $PropertyDef<'string', 'nullable', 'single'>;
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MessageTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      messageTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionSummary'
+       */
+      resolutionSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionTimestamp'
+       */
+      sessionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopicCategory'
+       */
+      topicCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

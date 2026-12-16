@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OfferingItem } from './OfferingItem.js';
-import type { MatsuriSchedule } from './MatsuriSchedule.js';
+import type { Certificate } from './Certificate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,34 @@ import type {
 
 export namespace RitualRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
+    | 'isRitualCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requesterName'
     | 'requestTimestamp'
+    | 'ritualTimestamp'
     | 'ritualType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matsuriSchedules: MatsuriSchedule.ObjectSet;
+    readonly certificates: Certificate.ObjectSet;
     readonly offeringItem: $SingleLinkAccessor<OfferingItem>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +79,21 @@ export namespace RitualRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'IsRitualCompleted'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly isRitualCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,6 +106,12 @@ export namespace RitualRequest {
      *   display name: 'RequestTimestamp'
      */
     readonly requestTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RitualTimestamp'
+     */
+    readonly ritualTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface RitualRequest extends $ObjectTypeDefinition {
     strictProps: RitualRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RitualRequest';
-    description: 'A request to perform a ritual (供養) on an item, transitioning it to ritual_pending state.';
+    description: 'A request to perform a ritual (供養) on an offering item, tracking the ritualization process.';
     displayName: 'Ritual Request';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface RitualRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matsuriSchedules: $ObjectMetadata.Link<MatsuriSchedule, true>;
+      certificates: $ObjectMetadata.Link<Certificate, true>;
       offeringItem: $ObjectMetadata.Link<OfferingItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +221,21 @@ export interface RitualRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'IsRitualCompleted'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRitualCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +248,12 @@ export interface RitualRequest extends $ObjectTypeDefinition {
        *   display name: 'RequestTimestamp'
        */
       requestTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RitualTimestamp'
+       */
+      ritualTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
